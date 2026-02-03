@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sovereign Restoration: The 250-Year Audit</title>
+  <meta name="description" content="Long-term simulation of national debt and household wealth (2026–2276) with interactive Plotly chart." />
+  <link rel="preconnect" href="https://cdn.plot.ly" crossorigin />
+  <style>
+    :root{
+      --bg: #0e1117;
+      --card: #1a1c24;
+      --muted: #888;
+      --accent-red: #ff4b4b;
+      --accent-green: #00ffa0;
+      --accent-blue: #4285f4;
+      --card-border: #333;
+      --mono: "Courier New", monospace;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:var(--mono);-webkit-font-smoothing:antialiased;}
+    .container{max-width:1200px;margin:20px auto;padding:0 18px;}
+    header{border-bottom:2px solid #444;padding-bottom:18px;margin-bottom:22px;text-align:center;}
+    header h1{color:var(--accent-red);margin:6px 0;font-size:1.6rem;}
+    header p{margin:0;color:#cfcfcf;font-size:0.95rem;}
+    .metrics{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0;}
+    .metric-card{background:var(--card);padding:18px;border-radius:10px;text-align:center;flex:1 1 220px;border:1px solid var(--card-border);}
+    .metric-caption{font-size:0.95rem;color:#ddd;margin-bottom:8px;}
+    .metric-value{font-size:1.3rem;color:var(--accent-green);font-weight:700;}
+    .metric-note{font-size:0.85rem;margin-top:8px;color:var(--muted);}
+    .charts{background:var(--card);padding:12px;border-radius:10px;margin-bottom:18px;border:1px solid var(--card-border);}
+    #mainChart{width:100%;height:520px;}
+    .phases{display:flex;gap:16px;flex-wrap:wrap;}
+    .phase{background:var(--card);padding:18px;border-radius:10px;flex:1 1 320px;border:1px solid var(--card-border);}
+    .phase h3{margin-top:0;}
+    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:0.9rem;}
+    @media (max-width:640px){
+      header h1{font-size:1.25rem;}
+      #mainChart{height:420px;}
+    }
+  </style>
+  <!-- In production add integrity attribute (SRI) for this CDN and prefer a pinned version -->
+  <script defer src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script defer src="assets/js/simulation.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏛️ SOVEREIGN RESTORATION MANIFESTO</h1>
+      <p>Lead Audit: 2026 - 2276 | The Great Decoupling</p>
+    </header>
+
+    <section aria-labelledby="metrics-heading" class="metrics" id="metrics-section">
+      <div class="metric-card" id="debt-card" role="group" aria-label="Federal debt">
+        <div class="metric-caption">Federal Debt</div>
+        <div class="metric-value" id="debt-value">—</div>
+        <div class="metric-note" id="debt-note">Projected</div>
+      </div>
+
+      <div class="metric-card" id="tax-card" role="group" aria-label="Federal income tax">
+        <div class="metric-caption">Federal Income Tax</div>
+        <div class="metric-value" id="tax-value">—</div>
+        <div class="metric-note" id="tax-note">Policy status</div>
+      </div>
+
+      <div class="metric-card" id="wealth-card" role="group" aria-label="Average household net worth">
+        <div class="metric-caption">Avg Household Net Worth (2276)</div>
+        <div class="metric-value" id="wealth-value">—</div>
+        <div class="metric-note" id="wealth-note">Projected (Millions)</div>
+      </div>
+    </section>
+
+    <section class="charts" aria-labelledby="chart-heading">
+      <div id="mainChart" role="img" aria-label="Interactive chart showing national debt (trillions) and household wealth (millions) over time"></div>
+    </section>
+
+    <section class="phases" aria-labelledby="phases-heading">
+      <article class="phase">
+        <h3 style="color:var(--accent-red)">Phase 1: The Liquidation (2026-2032)</h3>
+        <p>Federal assets (~$150T) are liquidated. All proceeds attack principal; interest payments decline as debt is paid down.</p>
+      </article>
+      <article class="phase">
+        <h3 style="color:var(--accent-blue)">Phase 2: The Abundance (2033+)</h3>
+        <p>Annual surplus is retained by the States. Citizens receive full labor income plus national dividends funded by trade tariffs in the simulation.</p>
+      </article>
+    </section>
+
+    <footer role="contentinfo">MATH AUDIT: VERIFIED | LOGIC: FLUSH | STATUS: SOVEREIGN</footer>
+  </div>
+</body>
+</html>
